@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Matcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="shell">
+      <section class="hero card">
+        <div class="eyebrow">Resume-Job Match Analyzer</div>
+        <h1>Score a resume against a job description in seconds.</h1>
+        <p>
+          Paste text for fast analysis or upload a PDF resume to see semantic
+          match strength, missing skills, and learning resources.
+        </p>
+        <div class="hero-stats">
+          <div>
+            <span class="stat-label">Mode</span>
+            <strong>Text or PDF</strong>
+          </div>
+          <div>
+            <span class="stat-label">Output</span>
+            <strong>Score + skill gaps</strong>
+          </div>
+          <div>
+            <span class="stat-label">Backend</span>
+            <strong>FastAPI</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="analysis-form" class="card form-panel">
+          <div class="mode-switch" role="tablist" aria-label="Analysis mode">
+            <button type="button" class="mode-btn active" data-mode="text">Text</button>
+            <button type="button" class="mode-btn" data-mode="pdf">PDF</button>
+          </div>
+
+          <div class="field-group">
+            <label for="job-description">Job description</label>
+            <textarea id="job-description" name="job_description" rows="8" placeholder="Paste the job description here"></textarea>
+          </div>
+
+          <div id="text-mode" class="mode-section active">
+            <div class="field-group">
+              <label for="resume-text">Resume text</label>
+              <textarea id="resume-text" name="resume_text" rows="10" placeholder="Paste the resume text here"></textarea>
+            </div>
+          </div>
+
+          <div id="pdf-mode" class="mode-section">
+            <div class="field-group">
+              <label for="resume-file">Resume PDF</label>
+              <input id="resume-file" name="resume_file" type="file" accept="application/pdf" />
+            </div>
+            <p class="hint">Upload a PDF resume and keep the job description in the text box above.</p>
+          </div>
+
+          <div class="actions">
+            <button id="submit-btn" type="submit">Analyze</button>
+            <button id="fill-sample" type="button" class="secondary">Load sample data</button>
+          </div>
+
+          <p id="status" class="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="card results-panel">
+          <div class="panel-header">
+            <div>
+              <div class="eyebrow">Results</div>
+              <h2>Analysis output</h2>
+            </div>
+            <div id="score-pill" class="score-pill">--%</div>
+          </div>
+
+          <div class="results-grid">
+            <div class="result-block">
+              <span class="result-label">Match score</span>
+              <strong id="match-score">No analysis yet</strong>
+            </div>
+            <div class="result-block">
+              <span class="result-label">Missing skills</span>
+              <strong id="gap-count">0</strong>
+            </div>
+          </div>
+
+          <div class="gap-list-wrap">
+            <div class="gap-list-header">
+              <h3>Skill gaps</h3>
+              <span id="gap-summary">Run an analysis to see prioritized gaps.</span>
+            </div>
+            <div id="gap-list" class="gap-list empty">
+              <div class="empty-state">Results will appear here after you analyze a resume.</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
